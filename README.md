@@ -1,13 +1,22 @@
-# CS225-Final-Project
-This is our groups CS225 Final Project's Github Link so we can publicly share and send our code
+# Wikipedia Link Paths
 
-Our final project video can be found here: https://www.youtube.com/watch?v=raphAr1lRiI. 
+A CS 225 team project that models Wikipedia article links as a directed graph and explores routes between articles. The C++ code includes a shortest-path routine, a breadth-first traversal, and an implementation of Yen's path-finding approach. A small built-in graph provides a quick demonstration, and a scraped CSV dataset is included under `src/CSV/`.
 
-Members: Aashish Subramanian, Aditya Patel, Ved Eti, Soumil Gupta
-NetID's: asubr2, apate508, vedeti2, soumilg2
+Team: Aashish Subramanian, Aditya Patel, Ved Eti, and Soumil Gupta. [Project video](https://www.youtube.com/watch?v=raphAr1lRiI).
 
-The code is contained in the src folder. An example of how to use the Graph class is in the main.cpp file i.e. it contains a sigle specification of how the code can be run. The dataset is stored in the CSV folder under src. Cloning the git normally should ensure the dataset is in the right place, but please make sure when you have downloaded the code that Dataset.csv is under the CSV folder. If the file is too big, extract the zip folder and manually place the dataset in the correct place.
+## Run the demonstration
 
-To run the code, follow a similar process as the mps by first making a build directory. Cd into that directory and call cmake .. 
+With a C++17 compiler, run these commands from the repository root:
 
-Next, running the command make will make the project. To run main, call ./main. Similarly, to run the test cases, run ./test. Lastly, the main file can call two different graph making methods i.e. the smaller dataset that we created without webscraping (parsing1()) for testing purposes, and the bigger webscraped dataset (parsing2()), which uses the csv file to aquire links. However, using parsing2() will take a lot of time to run so for grading purposes we recommend using parsing1().
+```sh
+clang++ -std=c++17 'src/C++/main.cpp' -o /tmp/wikipedia-paths
+/tmp/wikipedia-paths
+```
+
+The program prints routes from Paris to Candy using the built-in graph. Its Yen's routine can return duplicate paths, so the output should be treated as a coursework demonstration rather than a guarantee of unique shortest paths.
+
+## Dataset and tests
+
+`src/CSV/Dataset.csv` is committed along with a zip copy. `parsing2()` reads it using a path relative to a build directory directly beneath the repository root. It takes substantially longer than the built-in graph. To use it, change the call in `src/C++/main.cpp` and run the program from that build directory. The Python scraper in `src/Python/` was used to collect data and is not needed for the demonstration.
+
+The CMake configuration builds `main` and the Catch2 test suite. It requires CMake and Catch2; the historical Dockerfile references the course's `fa22` container. From a clean build directory directly under the repository root, run `cmake ..`, `cmake --build .`, and `./test`. The checked-in build directories contain old generated files and are not portable.
